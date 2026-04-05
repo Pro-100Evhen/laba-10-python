@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: Nazarenk_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: nazarenk_db
+      POSTGRES_USER: nazarenk_user
+      POSTGRES_PASSWORD: nazarenk_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: Nazarenk_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres

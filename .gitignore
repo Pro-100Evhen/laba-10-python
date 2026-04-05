@@ -1,0 +1,2 @@
+touch init_db.py show_db.py queries.py .gitignore README.md
+mkdir -p screenshots
